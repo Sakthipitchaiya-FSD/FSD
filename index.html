@@ -1,0 +1,2448 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+html {
+scroll-behavior: smooth;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Arial;
+overflow-x:hidden;
+background:#000;
+}
+
+.main-nav{
+position:fixed;
+top:20px;
+left:50%;
+transform:translateX(-50%);
+display:flex;
+gap:20px;
+z-index:2000;
+}
+
+
+.main-nav a{
+position:relative;
+text-decoration:none;
+color:white;
+background:#333;
+padding:10px 18px;
+border-radius:30px;
+font-size:14px;
+transition:0.4s;
+overflow:hidden;
+opacity:0.6;
+}
+
+
+.main-nav a::before{
+content:"";
+position:absolute;
+inset:-2px; 
+border-radius:30px;
+background:linear-gradient(45deg, red, orange, yellow, green, blue, violet, red);
+background-size:300%;
+z-index:-1;
+opacity:0;
+transition:0.4s;
+}
+
+#page1:target ~ .main-nav a[href="#page1"],
+#page2:target ~ .main-nav a[href="#page2"],
+#page3:target ~ .main-nav a[href="#page3"],
+#page4:target ~ .main-nav a[href="#page4"]{
+opacity:1;
+background:#344;
+color:white;
+inset:5px,3px;
+}
+
+.main-nav a:hover::before{
+opacity:1;
+animation:glowMove 2s linear infinite;
+}
+
+
+.main-nav a::after{
+content:"";
+position:absolute;
+inset:2px;
+background:#333;
+border-radius:30px;
+z-index:-1;
+}
+
+
+@keyframes glowMove{
+0%{background-position:0%;}
+100%{background-position:300%;}
+}
+
+
+.main-nav a:hover{
+transform:scale(1.1);
+}
+
+section{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+
+section 
+{
+height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+font-size: 1em;
+color: white;
+text-align: center;
+}
+.page1 
+{
+background: url("3D HTML icon on red stage.png") no-repeat center center fixed;
+background-size: cover;
+}
+.hover-area 
+{
+position: absolute;
+width: 500px;
+height: 300px;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+cursor: pointer;
+}
+.floating-card 
+{
+position: fixed;
+width: 420px;
+height: 400px;
+border-radius: 25px;
+background: linear-gradient(145deg, #f0f0f0, #cacaca);
+box-shadow:
+20px 20px 40px rgba(0,0,0,0.25),
+-10px -10px 25px rgba(255,255,255,0.8),
+inset 2px 2px 5px rgba(255,255,255,0.6),
+inset -3px -3px 8px rgba(0,0,0,0.15);
+overflow: hidden;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%) scale(0.2);
+opacity: 0;
+transition: all 0.8s cubic-bezier(.22,1,.36,1);
+}
+.top-bar 
+{
+height: 50px;
+background: linear-gradient(145deg, #5bb0ff, #2a6fd6);
+display: flex;
+justify-content: flex-end;
+align-items: center;
+padding-right: 10px;
+gap: 10px;
+}
+.circle 
+{
+width: 18px;
+height: 18px;
+border-radius: 50%;
+}
+.dark { background: #4a4a5a; }
+.light { background: #e0e0e0; }
+.orange { background: #ff7a1a; }
+.content 
+{
+height: calc(100% - 50px);
+display: flex;
+justify-content: center;
+align-items: center;
+text-align: center;
+padding: 10px;
+}
+.text-3d 
+{
+font-size: 30px;
+color: #2a6fd6;
+letter-spacing: 0.5px;
+line-height: 1.4;
+text-shadow:0.5px 0.5px 0 #1e4fa3,
+1px 1px 0 #1e4fa3,
+1.5px 1.5px 0 #1e4fa3,
+2px 2px 2px rgba(0,0,0,0.25),
+-1px -1px 2px rgba(255,255,255,0.6);
+}
+.hover-area:hover ~ .card1 
+{
+top: 10px;
+left: 10px;
+transform: translate(0,0) scale(0.5);
+opacity: 1;
+}
+.hover-area:hover ~ .card2 
+{
+top: 10px;
+right: 10px;
+left: auto;
+transform: translate(0,0) scale(0.5);
+opacity: 1;
+}
+.hover-area:hover ~ .card3 
+{
+bottom: 10px;
+left: 10px;
+top: auto;
+transform: translate(0,0) scale(0.5);
+opacity: 1;
+}
+.hover-area:hover ~ .card4 
+{
+bottom: 10px;
+right: 10px;
+top: auto;
+left: auto;
+transform: translate(0,0) scale(0.5);
+opacity: 1;
+}
+
+
+
+.page2{
+height:100vh;
+width:100vw;
+display:flex;
+overflow-x:auto;
+overflow-y:auto; 
+scroll-snap-type:x mandatory;
+scroll-behavior:smooth;
+position: relative;
+}
+
+
+#toggle{display:none;}
+
+.toggle-btn{
+position:absolute;
+top:20px;
+right:20px;
+background:#333;
+color:#fff;
+padding:10px;
+border-radius:50%;
+cursor:pointer;
+z-index:2000;
+}
+
+.toggle-btn::after{
+content:"🌙";
+}
+
+#toggle:checked + .toggle-btn::after{
+content:"☀️";
+}
+
+
+#toggle:checked ~ .section{
+filter:invert(1) hue-rotate(120deg);
+}
+
+.section{
+width:100vw;
+height:100vh;
+flex-shrink:0;
+display:flex;
+flex-wrap:wrap;
+align-items:center;
+padding:20px;
+scroll-snap-align:start;
+position:relative;
+overflow:hidden;
+gap:0;
+}
+
+.section > *{margin-right:20px;}
+
+.section-title{
+position:absolute;
+top:55%;
+left:60%;
+transform:translateX(-50%);
+
+font-size:80px;
+font-weight:bold;
+color:#ffffff;
+
+text-shadow:
+2px 2px 5px rgba(0,0,0,0.2),
+-2px -2px 5px rgba(255,255,255,0.6);
+}
+.section-title4,.section-title5{
+position:absolute;
+top:40%;
+left:30%;
+transform:translateX(-50%);
+
+font-size:80px;
+font-weight:bold;
+color:#ffffff;
+
+text-shadow:
+2px 2px 5px rgba(0,0,0,0.2),
+-2px -2px 5px rgba(255,255,255,0.6);
+}
+
+.section-title6{
+position:absolute;
+top:65%;
+left:50%;
+transform:translateX(-50%);
+
+font-size:80px;
+font-weight:bold;
+color:#ffffff;
+
+text-shadow:
+2px 2px 5px rgba(0,0,0,0.2),
+-2px -2px 5px rgba(255,255,255,0.6);
+}
+.section{gap:0;}
+
+@media(max-width:768px){
+.section{
+flex-direction:column;
+height:auto;
+}
+}
+
+.section1{background:linear-gradient(135deg,#acf2c9,#8de0b2);}
+.section2{background:linear-gradient(135deg,#fdc5f5,#f8a9ec);}
+.section3{background:linear-gradient(135deg,#8093f1,#6678e0);}
+.section4{background:linear-gradient(135deg,#ffd6a5,#ffbe7a);}
+.section5{background:linear-gradient(135deg,#caffbf,#a8f5a2);}
+.section6{background:linear-gradient(135deg,#ffc6ff,#f0a8f0);}
+
+.arrow{
+position:absolute;
+top:50%;
+transform:translateY(-50%);
+font-size:30px;
+color:#fff;;
+text-decoration:none;
+z-index:1000;
+}
+
+.arrow.left{ left:10px; }
+.arrow.right{ right:10px; }
+
+.arrow:hover{
+transform:translateY(-50%) scale(1.2);
+}
+
+.card-container{
+width:270px;
+height:220px;
+perspective:1000px;
+width: calc(25% - 20px);
+max-width: 270px;
+margin:5px;
+}
+
+.card{
+width:100%;
+height:100%;
+position:relative;
+transition:.6s;
+transform-style:preserve-3d;
+}
+
+.card-container,
+.code-box{
+position:relative;
+z-index:1;
+
+}
+
+.card-front,.card-back{
+position:absolute;
+inset:0;
+display:flex;
+flex-direction:column;
+justify-content:center;
+padding:20px;
+border-radius:20px;
+backface-visibility:hidden;
+}
+
+.card-front{
+align-items:center;
+text-align:center;
+font-size:20px;
+}
+
+.card-back{
+align-items:flex-start;
+text-align:left;
+font-size:14px;
+line-height:1.6;
+}
+
+
+.front{
+box-shadow:10px 5px 20px rgba(0,0,0,0.2),
+ -10px -10px 20px rgba(255,255,255,0.7);
+}
+.back{
+box-shadow:inset 10px 10px 20px rgba(0,0,0,0.2),
+ inset -10px -10px 20px rgba(255,255,255,0.7);
+}
+
+@media(max-width:768px){
+.section{
+flex-direction:column;
+height:auto;
+}
+
+.toggle-btn{
+top:10px;
+right:10px;
+}
+
+aside{
+margin-left:0;
+width:100%;
+}
+}
+
+.section1 .card-back{transform:rotateY(180deg);}
+.section1 .card-container:hover .card{transform:rotateY(180deg);}
+
+
+.section2 .card-back{opacity:0;}
+.section2 .card-container:hover .card{
+transform:rotateY(15deg) rotateX(10deg);
+}
+.section2 .card-container:hover .card-front{opacity:0;}
+.section2 .card-container:hover .card-back{opacity:1;}
+
+
+.section3 .card-back{
+opacity:0;
+transform:scale(0.9);
+transition:0.5s;
+}
+.section3 .card-container:hover{transform:scale(1.08);}
+.section3 .card-container:hover .card-front{opacity:0;}
+.section3 .card-container:hover .card-back{
+opacity:1;
+transform:scale(1);
+}
+
+
+.section4 .card-back{
+opacity:0;
+transform:translateY(10px);
+transition:0.4s;
+}
+.section4 .card-container:hover{
+transform:translateY(-10px);
+}
+.section4 .card-container:hover .card-front{opacity:0;}
+.section4 .card-container:hover .card-back{
+opacity:1;
+transform:translateY(0);
+}
+
+.section5 .card-front{
+transform-origin:left;
+z-index:2;
+transition:0.6s;
+}
+.section5 .card-back{
+opacity:0;
+transform:translateX(40px);
+transition:0.6s;
+}
+.section5 .card-container:hover .card-front{
+transform:rotateY(-120deg);
+opacity:0;
+}
+.section5 .card-container:hover .card-back{
+opacity:1;
+transform:translateX(0);
+}
+
+
+.section6 .card-back{opacity:0;}
+.section6 .card-container:hover{
+transform:scale(1.05) rotate(4deg);
+}
+.section6 .card-container:hover .card-front{opacity:0;}
+.section6 .card-container:hover .card-back{opacity:1;}
+.section6 .card-container{margin:10px;}
+
+
+.code-box{
+margin-left:auto;
+maX-width:350px;
+min-width:270px;
+min-height:400px;
+padding-top:15px;
+padding:10px;
+border-radius:20px;
+background:#111;
+color:#fff;
+font-family:monospace;padding-left:20px;
+}
+.section6{
+display:flex;
+flex-wrap:wrap; 
+align-items:flex-start;
+}
+.section6 .code-box{
+max-height:270px;
+min-height:190px;
+min-width:350px;
+overflow-y:auto;
+overflow-x:hidden;
+position:relative;
+right:20px;
+top:-3%;
+margin-top:20px;
+}
+
+.line{
+font-size:13px;
+opacity:0.6;
+transform:scale(0.95);
+transition:0.3s;
+transform-origin:left;
+}
+
+
+.section:hover .line{
+opacity:0.3;
+transform:scale(0.9);
+}
+
+
+.section1 .card-container:nth-of-type(1):hover ~ .code-box .l1,
+.section2 .card-container:nth-of-type(1):hover ~ .code-box .l1,
+.section3 .card-container:nth-of-type(1):hover ~ .code-box .l1,
+.section4 .card-container:nth-of-type(1):hover ~ .code-box .l1,
+.section5 .card-container:nth-of-type(1):hover ~ .code-box .l1,
+.section6 .card-container:nth-of-type(1):hover ~ .code-box .l1{
+opacity:1;
+transform:scale(1.0);
+color:#00f0ff;
+}
+
+
+.section1 .card-container:nth-of-type(2):hover ~ .code-box .l2,
+.section2 .card-container:nth-of-type(2):hover ~ .code-box .l2,
+.section3 .card-container:nth-of-type(2):hover ~ .code-box .l2,
+.section4 .card-container:nth-of-type(2):hover ~ .code-box .l2,
+.section5 .card-container:nth-of-type(2):hover ~ .code-box .l2,
+.section6 .card-container:nth-of-type(2):hover ~ .code-box .l2{
+opacity:1;
+transform:scale(1.2);
+color:#00f0ff;
+}
+
+
+.section1 .card-container:nth-of-type(3):hover ~ .code-box .l3,
+.section2 .card-container:nth-of-type(3):hover ~ .code-box .l3,
+.section3 .card-container:nth-of-type(3):hover ~ .code-box .l3,
+.section4 .card-container:nth-of-type(3):hover ~ .code-box .l3,
+.section5 .card-container:nth-of-type(3):hover ~ .code-box .l3,
+.section6 .card-container:nth-of-type(3):hover ~ .code-box .l3{
+opacity:1;
+transform:scale(1.2);
+color:#00f0ff;
+}
+
+.section1 .card-container:nth-of-type(4):hover ~ .code-box .l4,
+.section2 .card-container:nth-of-type(4):hover ~ .code-box .l4,
+.section3 .card-container:nth-of-type(4):hover ~ .code-box .l4,
+.section4 .card-container:nth-of-type(4):hover ~ .code-box .l4,
+.section5 .card-container:nth-of-type(4):hover ~ .code-box .l4,
+.section6 .card-container:nth-of-type(4):hover ~ .code-box .l4{
+opacity:1;
+transform:scale(1.2);
+color:#00f0ff;
+}
+
+.section1 .card-container:nth-of-type(5):hover ~ .code-box .l5,
+.section2 .card-container:nth-of-type(5):hover ~ .code-box .l5,
+.section3 .card-container:nth-of-type(5):hover ~ .code-box .l5,
+.section4 .card-container:nth-of-type(5):hover ~ .code-box .l5,
+.section5 .card-container:nth-of-type(5):hover ~ .code-box .l5,
+.section6 .card-container:nth-of-type(5):hover ~ .code-box .l5{
+opacity:1;
+transform:scale(1.2);
+color:#00f0ff;
+}
+
+.section1 .card-container:nth-of-type(6):hover ~ .code-box .l6,
+.section2 .card-container:nth-of-type(6):hover ~ .code-box .l6,
+.section3 .card-container:nth-of-type(6):hover ~ .code-box .l6,
+.section4 .card-container:nth-of-type(6):hover ~ .code-box .l6,
+.section5 .card-container:nth-of-type(6):hover ~ .code-box .l6,
+.section6 .card-container:nth-of-type(6):hover ~ .code-box .l6{
+opacity:1;
+transform:scale(1.2);
+color:#00f0ff;
+}
+
+.section1 .card-container:nth-of-type(7):hover ~ .code-box .l7,
+.section2 .card-container:nth-of-type(7):hover ~ .code-box .l7,
+.section3 .card-container:nth-of-type(7):hover ~ .code-box .l7,
+.section4 .card-container:nth-of-type(7):hover ~ .code-box .l7,
+.section5 .card-container:nth-of-type(7):hover ~ .code-box .l7{
+opacity:1;
+transform:scale(1.2);
+color:#00f0ff;
+}
+
+.section4 .card-container:nth-of-type(8):hover ~ .code-box .l8,
+.section5 .card-container:nth-of-type(8):hover ~ .code-box .l8,
+.section6 .card-container:nth-of-type(8):hover ~ .code-box .l8{
+opacity:1;
+transform:scale(1.2);
+color:#00f0ff;
+}
+.section4 .card-container:nth-of-type(9):hover ~ .code-box .l9,
+.section5 .card-container:nth-of-type(9):hover ~ .code-box .l9,
+.section6 .card-container:nth-of-type(9):hover ~ .code-box .l9{
+opacity:1;
+transform:scale(1.2);
+color:#00f0ff;
+}
+.section6 .card-container:nth-of-type(10):hover ~ .code-box .l10,
+.section6 .card-container:nth-of-type(11):hover ~ .code-box .l11{
+opacity:1;
+transform:scale(1.2);
+color:#00f0ff;
+}{
+opacity:1;
+transform:scale(1.2);
+color:#00f0ff;
+}
+
+@media(max-width:768px){
+aside{
+margin-left:0;
+width:100%;
+}
+}
+
+.reveal{
+overflow:hidden;
+white-space:nowrap;
+border-right:2px solid black;
+width:0;
+animation:typing 3s steps(30,end) forwards,
+blink 0.7s infinite;
+}
+
+@keyframes typing{
+from{width:0}
+to{width:100%}
+}
+@keyframes blink{
+50%{border-color:transparent;}
+}
+
+.page3{
+position:relative; 
+background:url("https://picsum.photos/id/1011/1600/900") center/cover fixed;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+.fly-card{
+position:absolute;
+padding:20px 30px;
+border-radius:15px;
+background:rgba(0, 0, 220, 0.5);
+backdrop-filter:blur(10px);
+color:white;
+font-weight:bold;
+animation:float 6s infinite ease-in-out;
+}
+
+
+.c1{ top:20%; left:15%; animation-delay:0s;}
+.c2{ top:25%; right:15%; animation-delay:1s;}
+.c3{ bottom:20%; left:20%; animation-delay:2s;}
+.c4{ bottom:25%; right:20%; animation-delay:3s;}
+
+@keyframes float{
+0%{ transform:translateY(0) scale(1);}
+50%{ transform:translateY(-40px) scale(1.1);}
+100%{ transform:translateY(0) scale(1);}
+}
+.glass{
+background:rgba(255,255,255,0.2);
+padding:40px;
+border-radius:15px;
+backdrop-filter:blur(10px);
+color:white;
+font-size:3em;
+pointer-events:none;
+}
+
+
+.page4{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+}
+.page4-nav {
+position: sticky;
+top: 100px;
+z-index: 1500;
+display: flex;
+flex-wrap: wrap;
+justify-content: center;
+padding: 20px;
+}
+
+.page4-nav a{
+text-decoration:none;
+background:#111;
+color:#fff;
+padding:6px 12px;
+border-radius:20px;
+font-size:12px;
+transition:0.3s;
+}
+
+.page4-nav a:hover{
+background:#00f0ff;
+color:#000;
+}
+
+
+.container{
+display:flex;
+flex:1;
+overflow-x:auto;
+width:100%;
+scroll-snap-type:x mandatory;
+align-items:stretch;
+}
+
+
+.page{
+min-width:100vw;
+height:auto;
+padding-top:80px;
+display:flex;
+justify-content:center;
+align-items:flex-start;
+scroll-snap-align:start;
+background-repeat:repeat-y;
+}
+
+
+.table{
+display:grid;
+grid-template-columns: repeat(5, 1fr);
+gap:10px;
+width:95%;
+max-width:1200px;
+top:130px;
+}
+
+.table-header{
+display:grid;
+grid-template-columns: repeat(5,1fr);
+position: sticky;
+top:160px;
+left:163px;
+z-index:1500;
+gap:10px;
+width:95%;
+max-width:1200px;
+}
+
+
+.cell{
+position:relative;
+margin-top:10px;
+background:#133;
+color:#fff;
+padding:12px;
+border-radius:8px;
+font-size:12px;
+transition:0.3s;
+}
+
+
+.head{
+background:#00f0ff;
+color:#000;
+font-weight:bold;
+}
+
+
+.cell:hover{
+transform:scale(1.05);
+background:#00f0ff;
+color:#000;
+}
+
+
+.page:nth-child(1){background:linear-gradient(#1a1a1a,#000);min-height:700px;}
+.page:nth-child(2){background:linear-gradient(#1a2a6c,#b21f1f);}
+.page:nth-child(3){background:linear-gradient(#134e5e,#71b280);}
+.page:nth-child(4){background:linear-gradient(#42275a,#734b6d);}
+.page:nth-child(5){background:linear-gradient(#2c3e50,#4ca1af);}
+.page:nth-child(6){background:linear-gradient(#373b44,#4286f4);}
+.page:nth-child(7){background:linear-gradient(#141e30,#243b55);}
+.page:nth-child(8){background:linear-gradient(#0f2027,#203a43);}
+.page:nth-child(9){background:linear-gradient(#232526,#414345);}
+.page:nth-child(10){background:linear-gradient(#000000,#434343);}
+.page:nth-child(11){background:linear-gradient(#2b5876,#4e4376);}
+.page:nth-child(12){background:linear-gradient(#1f4037,#99f2c8);}
+.page:nth-child(13){background:linear-gradient(#4568dc,#b06ab3);}
+.page:nth-child(14){background:linear-gradient(#ff512f,#dd2476);}
+.page:nth-child(15){background:linear-gradient(#1d4350,#a43931);}
+
+
+@media(max-width:768px){
+.table{
+grid-template-columns:1fr;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+
+<section id="page1" class="page1">
+<div class="hover-area"></div>
+<div class="floating-card card1">
+<div class="top-bar">
+<div class="circle dark"></div>
+<div class="circle light"></div>
+<div class="circle orange"></div>
+</div>
+<div class="content">
+<h3 class="text-3d">&lt;&nbsp;HyperText Markup Language&nbsp;&gt;</h3>
+</div>
+</div>
+<div class="floating-card card2">
+<div class="top-bar">
+<div class="circle dark"></div>
+<div class="circle light"></div>
+<div class="circle orange"></div>
+</div>
+<div class="content">
+<p class="text-3d">
+website oda structure create pannum
+</p>
+</div>
+</div>
+<div class="floating-card card3">
+<div class="top-bar">
+<div class="circle dark"></div>
+<div class="circle light"></div>
+<div class="circle orange"></div>
+</div>
+<div class="content">
+<p class="text-3d">
+tags & elements use panni structure create pannum
+</p>
+</div>
+</div>
+<div class="floating-card card4">
+<div class="top-bar">
+<div class="circle dark"></div>
+<div class="circle light"></div>
+<div class="circle orange"></div>
+</div>
+<div class="content">
+<p class="text-3d">
+basic tags <br>
+&lt;html&gt; root element <br>
+&lt;head&gt; webpage pathina information <br>
+&lt;title&gt; tab oda name <br>
+&lt;body&gt; screen la theriyura ella content um ithukulla define pannanum
+</p>
+</div>
+</div>
+</section>
+
+
+<div id="page2" class="page2">
+<input type="checkbox" id="toggle">
+<label for="toggle" class="toggle-btn"></label>
+<div id="s1" class="section section1">
+<h1 class="section-title">Semantic<br>Tags</h1>
+
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;header&gt;</h4><br>Top Section of web page<br><br><h5>Used for:</h5>Logo, Title, Nav, Intro<br></div>
+<div class="card-back back">Defines top part of page/section <br>Block element (full width)Can use multiple times(page + inside sections)<br><b>Mistakes</b>❌ Not same as &lt;head&gt;<br>❌ Don’t use for footer<br><br>✔ Helps SEO & accessibility</div></div></div>
+
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;nav&gt;</h4><br>Navigation Section<br><br><h5>Used for:</h5>Links, Menu, Routing</div>
+<div class="card-back back">Defines navigation links<br>Block element (full width)<br>Used for menus (header/side)<br><b>Mistakes</b>❌ Not for all links<br>❌ Avoid too many navs<br><br>✔ Helps SEO & accessibility</div></div></div>
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;main&gt;</h4><br>Main Content Area<br><br><h5>Used for:</h5>Primary Content, Body</div>
+<div class="card-back back">Defines main content of page<br>Block element (full width)<br>Only ONE per page<br><b>Mistakes</b>❌ Don’t use multiple times<br>❌ Don’t include header/nav/footer<br><br>✔ Improves SEO & structure</div></div></div>
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;section&gt;</h4><br>Groups Related Content<br><br><h5>Used for:</h5>Sections, Topics, Layout</div>
+<div class="card-back back">Defines thematic grouping of content<br>Block element (full width)<br>Usually contains heading (h1–h6)<br><b>Mistakes</b>❌ Don’t use for styling only<br>❌ Don’t replace div everywhere<br><br>✔ Improves structure & readability</div></div></div>
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;article&gt;</h4><br>Independent Content<br><br><h5>Used for:</h5>Blog, News, Post</div>
+<div class="card-back back">Represents self-contained content<br>Block element (full width)<br>Reusable & shareable content<br><b>Mistakes</b>❌ Don’t use for layout<br>❌ Don’t wrap everything<br><br>✔ Good for blogs, comments, posts</div></div></div>
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;aside&gt;</h4><br>Side Content<br><br><h5>Used for:</h5>Sidebar, Ads, Tips</div>
+<div class="card-back back">Represents secondary content<br>Block element (full width)<br>Related but not main content<br><b>Mistakes</b>❌ Don’t use for main content<br>❌ Don’t overload important info<br><br>✔ Used for sidebar, notes, links</div></div></div>
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;footer&gt;</h4><br>Bottom Section<br><br><h5>Used for:</h5>Copyright, Links, Contact</div>
+<div class="card-back back">Defines footer of page/section<br>Block element (full width)<br>Can be used multiple times<br><b>Mistakes</b>❌ Don’t use for main content<br>❌ Not only page end<br><br>✔ Used for links, info, credits</div></div></div>
+
+<aside class="code-box">
+<p class="line l1">&lt;section&gt;&lt;header&gt;<br>&lt;h1&gt;title&lt;/h1&gt;<br>&lt;h2&gt;logo&lt;/h2&gt;<br>&lt;nav&gt;nav menu&lt;/nav&gt;<br>Hello<br>&lt;/header&gt;&lt;/section&gt;</p>
+<p class="line l2">&lt;nav&gt;<br>&lt;a href="#"&gt;Home&lt;/a&gt;<br>&lt;a href="#"&gt;About&lt;/a&gt;<br>&lt;a href="#"&gt;Contact&lt;/a&gt;<br>&lt;/nav&gt;</p>
+<p class="line l3">&lt;header&gt;Top&lt;/header&gt;<br>&lt;main&gt;<br>&lt;section&gt;Section 1&lt;/section&gt;<br>&lt;section&gt;Section 2&lt;/section&gt;<br>&lt;/main&gt;&lt;footer&gt;Bottom&lt;/footer&gt;</p>
+<p class="line l4">&lt;section&gt;<br>&lt;h2&gt;Features&lt;/h2&gt;<br>&lt;p&gt;Content here&lt;/p&gt;<br>&lt;/section&gt;</p>
+<p class="line l5">&lt;article&gt;<br>&lt;h2&gt;Blog Title&lt;/h2&gt;<br>&lt;p&gt;Post content&lt;/p&gt;<br>&lt;/article&gt;</p>
+<p class="line l6">&lt;aside&gt;<br>&lt;h3&gt;Related&lt;/h3&gt;<br>&lt;p&gt;Links / Ads&lt;/p&gt;<br>&lt;/aside&gt;</p>
+<p class="line l7">&lt;footer&gt;<br>&lt;p&gt;© 2026 My Site&lt;/p&gt;<br>&lt;/footer&gt;</p>
+
+</aside>
+</div>
+
+<div id="s2" class="section section2">
+<input type="checkbox" id="toggle">
+<label for="toggle" class="toggle-btn"></label>
+<h1 class="section-title">Text<br>Formatting</h1>
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;h1&gt; to &lt;h6&gt;</h4><br>Headings<br><br><h5>Used for:</h5>Titles, Sections, Hierarchy</div>
+<div class="card-back back">Defines headings from h1 (biggest) to h6 (smallest)<br>Block element (full width)<br>Used for structure & SEO<br><b>Mistakes</b>❌ Skipping levels (h1 → h4)<br>❌ Using for styling only<br><br>✔ Important for SEO & accessibility</div></div></div>
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;p&gt;</h4><br>Paragraph<br><br><h5>Used for:</h5>Text, Content</div>
+<div class="card-back back">Defines paragraph text<br>Block element (full width)<br>Adds spacing automatically<br><b>Mistakes</b>❌ Don’t use for layout<br>❌ Avoid nested p tags<br><br>✔ Used for readable text blocks</div></div></div>
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;span&gt;</h4><br>Inline Container<br><br><h5>Used for:</h5>Styling small parts</div>
+<div class="card-back back">Inline element (no new line)<br>Used to style part of text<br>No default styling<br><b>Mistakes</b>❌ Not for large layout<br>❌ Don’t use instead of div<br><br>✔ Perfect for text styling</div></div></div>
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;div&gt;</h4><br>Block Container<br><br><h5>Used for:</h5>Layout, Grouping</div>
+<div class="card-back back">Block element (full width)<br>Generic container (no meaning)<br>Used for layout & structure<br><b>Mistakes</b>❌ Overusing div everywhere<br>❌ Ignoring semantic tags<br><br>✔ Flexible & powerful</div></div></div>
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;strong&gt;</h4><br>Important Bold<br><br><h5>Used for:</h5>Important text</div>
+<div class="card-back back">Makes text bold + important<br>Inline element<br>Has semantic meaning (importance)<br><b>Mistakes</b>❌ Don’t use only for style<br>❌ Overuse reduces meaning<br><br>✔ Helps SEO & screen readers</div></div></div>
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;em&gt;</h4><br>Italic Emphasis<br><br><h5>Used for:</h5>Stress, emphasis</div>
+<div class="card-back back">Italic text with meaning<br>Inline element<br>Used to emphasize words<br><b>Mistakes</b>❌ Not just for style<br>❌ Don’t replace CSS italic<br><br>✔ Improves readability & meaning</div></div></div>
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;mark&gt;</h4><br>Highlight Text<br><br><h5>Used for:</h5>Highlight, search results</div>
+<div class="card-back back">Highlights text (yellow by default)<br>Inline element<br>Used to mark important parts<br><b>Mistakes</b>❌ Don’t overuse<br>❌ Not for design only<br><br>✔ Great for search highlighting</div></div></div>
+
+<aside class="code-box">
+
+<p class="line l1">&lt;h1&gt;Main Title&lt;/h1&gt;<br>&lt;h2&gt;Sub Title&lt;/h2&gt;<br>&lt;h3&gt;Section Title&lt;/h3&gt;</p>
+<p class="line l2">&lt;p&gt;This is a paragraph of text&lt;/p&gt;<br>&lt;p&gt;Another paragraph&lt;/p&gt;</p>
+<p class="line l3">&lt;p&gt;This is a &lt;span&gt;highlighted word&lt;/span&gt;&lt;/p&gt;</p>
+<p class="line l4">&lt;div&gt;<br>&nbsp;&nbsp;&lt;h2&gt;Inside Div&lt;/h2&gt;<br>&nbsp;&nbsp;&lt;p&gt;Content here&lt;/p&gt;<br>&lt;/div&gt;</p>
+<p class="line l5">&lt;p&gt;This is &lt;strong&gt;important&lt;/strong&gt; text&lt;/p&gt;</p>
+<p class="line l6">&lt;p&gt;This is &lt;em&gt;emphasized&lt;/em&gt; text&lt;/p&gt;</p>
+<p class="line l7">&lt;p&gt;This is &lt;mark&gt;highlighted&lt;/mark&gt; text&lt;/p&gt;</p>
+
+</aside>
+</div>
+
+<div id="s3" class="section section3">
+<input type="checkbox" id="toggle">
+<label for="toggle" class="toggle-btn"></label>
+<h1 class="section-title">Links &<br>Media</h1>
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;a&gt;</h4><br>Link<br><br><h5>Used for:</h5>Navigation, URLs</div>
+<div class="card-back back">Creates hyperlinks<br>Inline element<br>Uses href attribute<br><b>Mistakes</b>❌ Missing href<br>❌ Using for buttons<br><br>✔ Used for navigation</div></div></div>
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;img&gt;</h4><br>Image<br><br><h5>Used for:</h5>Display images</div>
+<div class="card-back back">Embeds images<br>Inline element<br>Uses src & alt<br><b>Mistakes</b>❌ Missing alt<br>❌ Wrong path<br><br>✔ Important for SEO</div></div></div>
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;video&gt;</h4><br>Video<br><br><h5>Used for:</h5>Play videos</div>
+<div class="card-back back">Embeds video content<br>Block element<br>Supports controls, autoplay<br><b>Mistakes</b>❌ Missing controls<br>❌ Large file size<br><br>✔ Used for media content</div></div></div>
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;audio&gt;</h4><br>Audio<br><br><h5>Used for:</h5>Play sound</div>
+<div class="card-back back">Embeds audio files<br>Inline/Block<br>Supports controls<br><b>Mistakes</b>❌ No controls<br>❌ Unsupported format<br><br>✔ Used for music, voice</div></div></div>
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;iframe&gt;</h4><br>Embed<br><br><h5>Used for:</h5>YouTube, Maps</div>
+<div class="card-back back">Embeds external content<br>Block element<br>Uses src<br><b>Mistakes</b>❌ Wrong URL<br>❌ Security issues<br><br>✔ Used for embeds</div></div></div>
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;figure&gt;</h4><br>Media Block<br><br><h5>Used for:</h5>Images, diagrams</div>
+<div class="card-back back">Groups media + caption<br>Block element<br>Self-contained content<br><b>Mistakes</b>❌ Missing caption<br>❌ Wrong usage<br><br>✔ Used for media blocks</div></div></div>
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;figcaption&gt;</h4><br>Caption<br><br><h5>Used for:</h5>Description</div>
+<div class="card-back back">Adds caption to figure<br>Inline/Block element<br>Placed inside figure<br><b>Mistakes</b>❌ Outside figure<br>❌ Missing context<br><br>✔ Improves clarity</div></div></div>
+<aside class="code-box">
+
+<p class="line l1">&lt;a href="#"&gt;Click here&lt;/a&gt;</p>
+<p class="line l2">&lt;img src="image.jpg" alt="description"&gt;</p>
+<p class="line l3">&lt;video controls&gt;<br>&nbsp;&nbsp;&lt;source src="video.mp4"&gt;<br>&lt;/video&gt;</p>
+<p class="line l4">&lt;audio controls&gt;<br>&nbsp;&nbsp;&lt;source src="audio.mp3"&gt;<br>&lt;/audio&gt;</p>
+<p class="line l5">&lt;iframe src="https://youtube.com"&gt;&lt;/iframe&gt;</p>
+<p class="line l6">&lt;figure&gt;<br>&lt;img src="img.jpg"&gt;&lt;/figure&gt;</p>
+<p class="line l7">&lt;figcaption&gt;Image&lt;/figcaption&gt;<br></p>
+
+</aside>
+</div>
+
+<div id="s4" class="section section4" >
+<input type="checkbox" id="toggle">
+<label for="toggle" class="toggle-btn"></label>
+<h1 class="section-title4">Lists & Tables</h1>
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;ul&gt;</h4><br>Unordered List<br><br><h5>Used for:</h5>Bullet points</div>
+<div class="card-back back">Creates unordered list (•)<br>Block element<br>Contains &lt;li&gt;<br><b>Mistakes</b>❌ Using without li<br>❌ For layout<br><br>✔ Used for grouping items</div></div></div>
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;ol&gt;</h4><br>Ordered List<br><br><h5>Used for:</h5>Numbered items</div>
+<div class="card-back back">Creates ordered list (1,2,3)<br>Block element<br>Contains &lt;li&gt;<br><b>Mistakes</b>❌ Wrong nesting<br>❌ Styling misuse<br><br>✔ Used for steps, ranking</div></div></div>
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;li&gt;</h4><br>List Item<br><br><h5>Used for:</h5>List content</div>
+<div class="card-back back">Defines list item<br>Used inside ul/ol<br>Block element<br><b>Mistakes</b>❌ Outside ul/ol<br>❌ Empty items<br><br>✔ Used for list entries</div></div></div>
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;table&gt;</h4><br>Table<br><br><h5>Used for:</h5>Data display</div>
+<div class="card-back back">Creates table structure<br>Block element<br>Contains tr, td, th<br><b>Mistakes</b>❌ Using for layout<br>❌ Missing structure<br><br>✔ Used for tabular data</div></div></div>
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;tr&gt;</h4><br>Table Row<br><br><h5>Used for:</h5>Row inside table</div>
+<div class="card-back back">Defines table row<br>Contains td/th<br>Block element<br><b>Mistakes</b>❌ Outside table<br>❌ Empty rows<br><br>✔ Used for rows</div></div></div>
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;td&gt;</h4><br>Table Data<br><br><h5>Used for:</h5>Cell data</div>
+<div class="card-back back">Defines table cell<br>Inside tr<br>Block element<br><b>Mistakes</b>❌ Outside tr<br>❌ Missing structure<br><br>✔ Used for values</div></div></div>
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;th&gt;</h4><br>Table Header<br><br><h5>Used for:</h5>Headings</div>
+<div class="card-back back">Defines header cell<br>Bold + centered<br>Inside tr<br><b>Mistakes</b>❌ Using td instead<br>❌ Missing scope<br><br>✔ Used for headings</div></div></div>
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;thead&gt;</h4><br>Table Head<br><br><h5>Used for:</h5>Header section</div>
+<div class="card-back back">Groups header rows<br>Inside table<br>Improves structure<br><b>Mistakes</b>❌ Skipping usage<br>❌ Wrong placement<br><br>✔ Improves readability</div></div></div>
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;tbody&gt;</h4><br>Table Body<br><br><h5>Used for:</h5>Main data</div>
+<div class="card-back back">Groups main rows<br>Inside table<br>Block element<br><b>Mistakes</b>❌ Ignoring structure<br>❌ Mixing with head<br><br>✔ Organizes data</div></div></div>
+
+<aside class="code-box">
+<p class="line l1">&lt;ul&gt;<br>&nbsp;&nbsp;&lt;li&gt;Item 1&lt;/li&gt;<br>&nbsp;&nbsp;&lt;li&gt;Item 2&lt;/li&gt;<br>&lt;/ul&gt;</p>
+<p class="line l2">&lt;ol&gt;<br>&nbsp;&nbsp;&lt;li&gt;Step 1&lt;/li&gt;<br>&nbsp;&nbsp;&lt;li&gt;Step 2&lt;/li&gt;<br>&lt;/ol&gt;</p>
+<p class="line l3">&lt;li&gt;List Item&lt;/li&gt;</p>
+<p class="line l4">&lt;table&gt;<br>&nbsp;&nbsp;&lt;tr&gt;&lt;td&gt;Data&lt;/td&gt;&lt;/tr&gt;<br>&lt;/table&gt;</p>
+<p class="line l5">&lt;tr&gt;&lt;td&gt;Row Data&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="line l6">&lt;td&gt;Cell Data&lt;/td&gt;</p>
+<p class="line l7">&lt;th&gt;Heading&lt;/th&gt;</p>
+<p class="line l8">&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Head&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;</p>
+<p class="line l9">&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Body&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;</p>
+</aside>
+</div>
+
+
+<div id="s5" class="section section5" >
+<input type="checkbox" id="toggle">
+<label for="toggle" class="toggle-btn"></label>
+<h1 class="section-title5">Forms</h1>
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;form&gt;</h4><br>Form<br><br><h5>Used for:</h5>User input</div>
+<div class="card-back back">Creates form container<br>Block element<br>Uses action & method<br><b>Mistakes</b>❌ Missing action<br>❌ No validation<br><br>✔ Used for submitting data</div></div></div>
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;input&gt;</h4><br>Input Field<br><br><h5>Used for:</h5>User data</div>
+<div class="card-back back">Single-line input<br>Inline element<br>Types: text, password, email<br><b>Mistakes</b>❌ Missing type<br>❌ No placeholder<br><br>✔ Used for user input</div></div></div>
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;textarea&gt;</h4><br>Text Area<br><br><h5>Used for:</h5>Multi-line text</div>
+<div class="card-back back">Multi-line input<br>Block element<br>Resizable by default<br><b>Mistakes</b>❌ Fixed size issues<br>❌ No label<br><br>✔ Used for comments</div></div></div>
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;select&gt;</h4><br>Dropdown<br><br><h5>Used for:</h5>Options list</div>
+<div class="card-back back">Creates dropdown menu<br>Block element<br>Contains option<br><b>Mistakes</b>❌ No default option<br>❌ Poor UX<br><br>✔ Used for selection</div></div></div>
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;option&gt;</h4><br>Option<br><br><h5>Used for:</h5>Dropdown item</div>
+<div class="card-back back">Defines option in select<br>Inline element<br>Uses value<br><b>Mistakes</b>❌ Missing value<br>❌ Empty text<br><br>✔ Used inside select</div></div></div>
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;button&gt;</h4><br>Button<br><br><h5>Used for:</h5>Actions</div>
+<div class="card-back back">Clickable button<br>Inline-block element<br>Types: submit, reset<br><b>Mistakes</b>❌ No type defined<br>❌ Using div instead<br><br>✔ Used for actions</div></div></div>
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;label&gt;</h4><br>Label<br><br><h5>Used for:</h5>Input description</div>
+<div class="card-back back">Labels input fields<br>Inline element<br>Uses for attribute<br><b>Mistakes</b>❌ Not linking input<br>❌ Skipping label<br><br>✔ Improves accessibility</div></div></div>
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;fieldset&gt;</h4><br>Group Form Fields<br><br><h5>Used for:</h5>Grouping inputs</div>
+<div class="card-back back">Groups related form elements<br>Block element<br>Adds border automatically<br><b>Mistakes</b>❌ Skipping grouping<br>❌ Overusing<br><br>✔ Improves form structure</div></div></div>
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;legend&gt;</h4><br>Form Title<br><br><h5>Used for:</h5>Fieldset heading</div>
+<div class="card-back back">Defines title for fieldset<br>Inline element<br>Placed inside fieldset<br><b>Mistakes</b>❌ Outside fieldset<br>❌ Empty text<br><br>✔ Improves accessibility</div></div></div>
+
+<aside class="code-box">
+<p class="line l1">&lt;form&gt;<br>&nbsp;&nbsp;&lt;input type="text"&gt;<br>&lt;/form&gt;</p>
+<p class="line l2">&lt;input type="text" placeholder="Enter name"&gt;</p>
+<p class="line l3">&lt;textarea&gt;Enter message&lt;/textarea&gt;</p>
+<p class="line l4">&lt;select&gt;<br>&nbsp;&nbsp;&lt;option&gt;Option 1&lt;/option&gt;<br>&lt;/select&gt;</p>
+<p class="line l5">&lt;option value="1"&gt;Option&lt;/option&gt;</p>
+<p class="line l6">&lt;button type="submit"&gt;Submit&lt;/button&gt;</p>
+<p class="line l7">&lt;label for="name"&gt;Name&lt;/label&gt;</p>
+<p class="line l8">&lt;fieldset&gt;<br>&lt;input&gt;<br>&lt;/fieldset&gt;</p>
+<p class="line l9">&lt;legend&gt;User Info&lt;/legend&gt;</p>
+<aside>
+</div>
+
+
+<div id="s6" class="section section6" >
+<input type="checkbox" id="toggle">
+<label for="toggle" class="toggle-btn"></label>
+<h1 class="section-title6">Advanced Useful Tags</h1>
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;details&gt;</h4><br>Details<br><br><h5>Used for:</h5>Dropdown</div>
+<div class="card-back back">Creates expandable content<br>Block element<br>Works with summary<br><b>Mistakes</b>❌ Missing summary<br>❌ Overusing<br><br>✔ Used for toggle content</div></div></div>
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;summary&gt;</h4><br>Summary<br><br><h5>Used for:</h5>Title of dropdown</div>
+<div class="card-back back">Defines heading for details<br>Inline element<br>Clickable area<br><b>Mistakes</b>❌ Outside details<br>❌ Empty text<br><br>✔ Used inside details</div></div></div>
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;progress&gt;</h4><br>Progress Bar<br><br><h5>Used for:</h5>Loading</div>
+<div class="card-back back">Shows progress value<br>Inline-block element<br>Uses value & max<br><b>Mistakes</b>❌ Missing max<br>❌ Wrong values<br><br>✔ Used for loading UI</div></div></div>
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;meter&gt;</h4><br>Meter<br><br><h5>Used for:</h5>Measurement</div>
+<div class="card-back back">Represents scalar value<br>Inline element<br>Uses min/max/value<br><b>Mistakes</b>❌ Wrong range<br>❌ Confusing with progress<br><br>✔ Used for stats</div></div></div>
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;canvas&gt;</h4><br>Canvas<br><br><h5>Used for:</h5>Graphics</div>
+<div class="card-back back">Draw graphics using JS<br>Block element<br>Pixel-based drawing<br><b>Mistakes</b>❌ No JS usage<br>❌ Confusing with SVG<br><br>✔ Used for games, charts</div></div></div>
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;svg&gt;</h4><br>SVG<br><br><h5>Used for:</h5>Vector graphics</div>
+<div class="card-back back">Scalable vector graphics<br>Inline element<br>XML based<br><b>Mistakes</b>❌ Complex misuse<br>❌ Mixing with canvas<br><br>✔ Used for icons, shapes</div></div></div>
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;dialog&gt;</h4><br>Popup Box<br><br><h5>Used for:</h5>Modals</div>
+<div class="card-back back">Creates dialog popup<br>Block element<br>Controlled via JS<br><b>Mistakes</b>❌ No controls<br>❌ Poor UX<br><br>✔ Used for modals</div></div></div>
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;menu&gt;</h4><br>Menu List<br><br><h5>Used for:</h5>Commands</div>
+<div class="card-back back">Represents menu items<br>Block element<br>Rarely used<br><b>Mistakes</b>❌ Confusing with nav<br>❌ Poor support<br><br>✔ Limited use cases</div></div></div>
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;code&gt;</h4><br>Code Text<br><br><h5>Used for:</h5>Inline code</div>
+<div class="card-back back">Displays code text<br>Inline element<br>Monospace font<br><b>Mistakes</b>❌ For large blocks<br>❌ Styling misuse<br><br>✔ Used for snippets</div></div></div>
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;kbd&gt;</h4><br>Keyboard Input<br><br><h5>Used for:</h5>Keys</div>
+<div class="card-back back">Represents keyboard input<br>Inline element<br>Styled like key press<br><b>Mistakes</b>❌ Wrong usage<br>❌ Overusing<br><br>✔ Used for shortcuts</div></div></div>
+
+<div class="card-container"><div class="card">
+<div class="card-front front"><h4>&lt;abbr&gt;</h4><br>Abbreviation<br><br><h5>Used for:</h5>Short forms</div>
+<div class="card-back back">Defines abbreviation<br>Uses title attribute<br>Shows tooltip on hover<br><b>Mistakes</b>❌ Missing title<br>❌ Unclear meaning<br><br>✔ Improves clarity</div></div></div>
+
+<aside class="code-box">
+<p class="line l1">&lt;details&gt;<br>&nbsp;&nbsp;&lt;summary&gt;Click&lt;/summary&gt;<br>&nbsp;&nbsp;Hidden content<br>&lt;/details&gt;</p>
+<p class="line l2">&lt;summary&gt;Title&lt;/summary&gt;</p>
+<p class="line l3">&lt;progress value="50" max="100"&gt;&lt;/progress&gt;</p>
+<p class="line l4">&lt;meter value="70" min="0" max="100"&gt;&lt;/meter&gt;</p>
+<p class="line l5">&lt;canvas id="myCanvas"&gt;&lt;/canvas&gt;</p>
+<p class="line l6">&lt;svg width="100" height="100"&gt;<br>&nbsp;&nbsp;&lt;circle cx="50" cy="50" r="40"&gt;&lt;/circle&gt;<br>&lt;/svg&gt;</p>
+<p class="line l7">&lt;dialog open&gt;Hello&lt;/dialog&gt;</p>
+<p class="line l8">&lt;menu&gt;<br>&lt;li&gt;Home&lt;/li&gt;<br>&lt;li&gt;About&lt;/li&gt;<br>&lt;li&gt;Contact&lt;/li&gt;<br>&lt;/menu&gt;</p>
+<p class="line l9">&lt;p&gt;Use &lt;code&gt;HTML&lt;/code&gt;&lt;/p&gt;</p>
+<p class="line l10">Press &lt;kbd&gt;Ctrl&lt;/kbd&gt; + &lt;kbd&gt;C&lt;/kbd&gt;</p>
+<p class="line l11">&lt;abbr title="HyperText Markup Language"&gt;HTML&lt;/abbr&gt;</p>
+
+<aside>
+</div>
+</div>
+
+<section id="page3" class="page3">
+
+<div class="glass">CSS</div>
+
+<div class="fly-card c1">Cascading Style Sheets<br>is a style sheet language<br>used to style HTML documents<br>allowing for the presentation<br>of web pages</div>
+<div class="fly-card c2">CSS selectors<br>box model<br>flexbox<br>grid layout<br>are essential for<br>effective web design</div>
+<div class="fly-card c3">It enables the separation of<br>content and presentation<br>Improving accessibility and<br>flexibility in styling</div>
+<div class="fly-card c4">It is very important for creating<br>responsive web pages<br>that adapt to different screen sizes<br>ensuring a consistent<br>user experience across devices</div>
+
+</section>
+<section id="page4" class="page4">
+
+<!-- PAGE 4 NAV -->
+<div class="page4-nav">
+<a href="#p1">Basic</a>
+<a href="#p2">Layout</a>
+<a href="#p3">Flex</a>
+<a href="#p4">Sizing</a>
+<a href="#p5">Background</a>
+<a href="#p6">Typography</a>
+<a href="#p7">Border</a>
+<a href="#p8">Shadow</a>
+<a href="#p9">Transform</a>
+<a href="#p10">Visibility</a>
+<a href="#p11">Interaction</a>
+<a href="#p12">Pseudo</a>
+<a href="#p13">Scroll</a>
+<a href="#p14">Media</a>
+<a href="#p15">Special</a>
+</div>
+
+<div class="table-header">
+<div class="cell head">Property</div>
+<div class="cell head">Values</div>
+<div class="cell head">Sample</div>
+<div class="cell head">UI Effect</div>
+<div class="cell head">Explanation</div>
+</div>
+
+<!-- SCROLL CONTAINER -->
+<div class="container">
+
+
+<!-- PAGE 1 -->
+<div id="p1" class="page">
+
+<div class="table">
+<div class="cell">margin</div>
+<div class="cell">0, auto, px</div>
+<div class="cell">margin:auto;<br>margin:10<br>margin:10px</div>
+<div class="cell">Centers element horizontally</div>
+<div class="cell">Controls outer spacing of elements</div>
+
+<div class="cell">padding</div>
+<div class="cell">10px,%</div>
+<div class="cell">padding:20px</div>
+<div class="cell">Add space inside box</div>
+<div class="cell">controls inner spacing</div>
+
+<div class="cell">box-sizing</div>
+<div class="cell">border-box</div>
+<div class="cell">box-sizing:border-box;</div>
+<div class="cell">prevents size overflow</div>
+<div class="cell">includes padding in width</div>
+
+</div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="p2" class="page">
+<div class="table">
+<div class="cell">display</div>
+<div class="cell">block, inline, inline-block, flex, grid, none</div>
+<div class="cell">display:flex;</div>
+<div class="cell">block → takes full width (new line).
+<br>inline → stays in same line (no width/height).
+<br>inline-block → inline but allows width/height.
+<br>flex → items align in row/column.
+<br>grid → 2D layout.
+<br>none → completely disappears.</div>
+<div class="cell">Defines layout behavior of element.</div>
+
+<div class="cell">position</div>
+<div class="cell">static, relative, absolute, fixed, sticky</div>
+<div class="cell">position: sticky; top:0;</div>
+<div class="cell">static → default.<br>relative → moves from original position.<br>absolute → moves inside parent<br>fixed → sticks to screen<br>sticky → sticks after scrolling.</div>
+<div class="cell">Moves positioned elements</div>
+
+<div class="cell">top/left/right/bottom</div>
+<div class="cell">px, %, auto</div>
+<div class="cell">top: 50px;</div>
+<div class="cell">Moves element from its position:<br>px → exact move<br>% → relative move<br>auto → default placement.</div>
+<div class="cell">Used with positioned elements</div>
+
+<div class="cell">z-index</div>
+<div class="cell">auto, 1, 1000, -1</div>
+<div class="cell">z-index: 10;</div>
+<div class="cell">Higher value → appears above others.<br>Negative → goes behind.</div>
+<div class="cell">Controls layering (stacking).</div>
+
+<div class="cell">overflow</div>
+<div class="cell">hidden, auto, scroll, visible</div>
+<div class="cell">overflow: auto;</div>
+<div class="cell">hidden → cuts extra content<br>auto → scroll appears only if needed<br>scroll → always scroll visible<br>visible → overflow shows outside.</div>
+<div class="cell">Controls overflow behavior</div>
+</div>
+</div>
+
+<!-- PAGE 3 -->
+<div id="p3" class="page">
+<div class="table">
+
+<div class="cell">justify-content</div>
+<div class="cell">flex-start, center, flex-end, space-between, space-around, space-evenly</div>
+<div class="cell">justify-content:center;</div>
+<div class="cell">flex-start → items left<br>center → centered<br> flex-end → right. <br>space-between → equal gaps (edges touch). <br>space-around → spacing around items. <br>space-evenly → equal spacing everywhere</div>
+<div class="cell">Aligns items(Horizontal alignment)</div>
+
+<div class="cell">align-items</div>
+<div class="cell">stretch, center, flex-start, flex-end, baseline</div>
+<div class="cell">align-items: center;</div>
+<div class="cell">stretch → fills height<br>center → vertical center<br>flex-start → top<br>flex-end → bottom</div>
+<div class="cell">Aligns items(vertical alignment)</div>
+
+<div class="cell">flex-direction</div>
+<div class="cell">row, column, row-reverse, column-reverse</div>
+<div class="cell">flex-direction:column;</div>
+<div class="cell">row → items left to right (default)<br>column → items top to bottom<br>row-reverse → right to left<br>column-reverse → bottom to top</div>
+<div class="cell">Defines direction of flex items</div>
+
+
+<div class="cell">gap</div>
+<div class="cell">px, %, rem</div>
+<div class="cell">gap:10px;</div>
+<div class="cell">Adds space between items<br>No extra margin needed<br>Works in flex & grid layouts</div>
+<div class="cell">Controls spacing between items</div>
+
+<div class="cell">flex-wrap</div>
+<div class="cell">nowrap, wrap, wrap-reverse</div>
+<div class="cell">flex-wrap:wrap;</div>
+<div class="cell">nowrap → all items in one line<br>wrap → items move to next line<br>wrap-reverse → reverse wrapping</div>
+<div class="cell">Controls wrapping of flex items</div>
+
+
+<div class="cell">flex-flow</div>
+<div class="cell">row wrap, column nowrap</div>
+<div class="cell">flex-flow:row wrap;</div>
+<div class="cell">Combines direction + wrap<br>row wrap → horizontal + wrap<br>column nowrap → vertical no wrap</div>
+<div class="cell">Shortcut for flex-direction + flex-wrap</div>
+
+
+<div class="cell">align-content</div>
+<div class="cell">flex-start, center, flex-end, space-between, space-around, stretch</div>
+<div class="cell">align-content:center;</div>
+<div class="cell">Works when multiple rows exist<br>flex-start → top<br>center → middle<br>space-between → equal gap</div>
+<div class="cell">Aligns multiple rows vertically</div>
+
+
+<div class="cell">flex-grow</div>
+<div class="cell">0, 1, 2...</div>
+<div class="cell">flex-grow:1;</div>
+<div class="cell">0 → no grow<br>1 → takes available space<br>Higher → takes more space</div>
+<div class="cell">Controls how items expand</div>
+
+
+<div class="cell">flex-shrink</div>
+<div class="cell">0, 1, 2...</div>
+<div class="cell">flex-shrink:1;</div>
+<div class="cell">1 → shrinks when needed<br>0 → prevents shrinking</div>
+<div class="cell">Controls shrinking of items</div>
+
+
+<div class="cell">flex-basis</div>
+<div class="cell">px, %, auto</div>
+<div class="cell">flex-basis:200px;</div>
+<div class="cell">Defines initial size before grow/shrink<br>px → fixed size<br>% → relative size</div>
+<div class="cell">Base size of flex item</div>
+
+
+<div class="cell">flex</div>
+<div class="cell">grow shrink basis</div>
+<div class="cell">flex:1;</div>
+<div class="cell">flex:1 → grow=1 shrink=1 basis=0<br>flex:auto → flexible size</div>
+<div class="cell">Shortcut for grow + shrink + basis</div>
+
+
+<div class="cell">align-self</div>
+<div class="cell">auto, flex-start, center, flex-end, stretch</div>
+<div class="cell">align-self:center;</div>
+<div class="cell">Overrides align-items for one item<br>center → middle<br>flex-end → bottom</div>
+<div class="cell">Aligns single item separately</div>
+</div>
+</div>
+
+<!-- PAGE 4 -->
+<div id="p4" class="page">
+<div class="table">
+
+<div class="cell">width</div>
+<div class="cell">px, %, auto, vw</div>
+<div class="cell">width:200px;<br>width:50%;</div>
+<div class="cell">Controls horizontal size</div>
+<div class="cell">Sets element width (fixed or flexible)</div>
+
+
+<div class="cell">height</div>
+<div class="cell">px, %, auto, vh</div>
+<div class="cell">height:150px;<br>height:100vh;</div>
+<div class="cell">Controls vertical size</div>
+<div class="cell">Sets element height</div>
+
+
+<div class="cell">max-width</div>
+<div class="cell">px, %, none</div>
+<div class="cell">max-width:1200px;</div>
+<div class="cell">Limits maximum width</div>
+<div class="cell">Prevents element from growing too large</div>
+
+
+<div class="cell">min-width</div>
+<div class="cell">px, %, auto</div>
+<div class="cell">min-width:300px;</div>
+<div class="cell">Prevents shrinking too much</div>
+<div class="cell">Sets minimum width</div>
+
+
+<div class="cell">max-height</div>
+<div class="cell">px, %, none</div>
+<div class="cell">max-height:500px;</div>
+<div class="cell">Limits height growth</div>
+<div class="cell">Prevents element from becoming too tall</div>
+
+
+<div class="cell">min-height</div>
+<div class="cell">px, %, auto, vh</div>
+<div class="cell">min-height:100vh;</div>
+<div class="cell">Ensures minimum height</div>
+<div class="cell">Keeps element at least a certain height</div>
+
+
+<div class="cell">box-sizing</div>
+<div class="cell">content-box, border-box</div>
+<div class="cell">box-sizing:border-box;</div>
+<div class="cell">Fixes size calculation</div>
+<div class="cell">Includes padding & border inside width/height</div>
+
+
+<div class="cell">aspect-ratio</div>
+<div class="cell">1/1, 16/9, auto</div>
+<div class="cell">aspect-ratio:16/9;</div>
+<div class="cell">Maintains shape</div>
+<div class="cell">Keeps width & height ratio fixed</div>
+
+
+<div class="cell">object-fit</div>
+<div class="cell">cover, contain, fill</div>
+<div class="cell">object-fit:cover;</div>
+<div class="cell">Image fits properly</div>
+<div class="cell">Controls how image/video fits container</div>
+
+
+<div class="cell">object-position</div>
+<div class="cell">center, top, px, %</div>
+<div class="cell">object-position:center;</div>
+<div class="cell">Moves image inside box</div>
+<div class="cell">Adjusts position of image/video</div>
+
+
+<div class="cell">overflow</div>
+<div class="cell">hidden, scroll, auto</div>
+<div class="cell">overflow:auto;</div>
+<div class="cell">Adds scroll / hides content</div>
+<div class="cell">Controls content overflow behavior</div>
+
+</div>
+</div>
+
+<div id="p5" class="page">
+<div class="table">
+
+<div class="cell">background</div>
+<div class="cell">color, image, gradient</div>
+<div class="cell">background:red;<br>background:url(img.jpg);<br>background:linear-gradient(red,blue);</div>
+<div class="cell">Sets entire background (color/image/gradient)</div>
+<div class="cell">Shortcut property to apply all background styles</div>
+
+
+<div class="cell">background-color</div>
+<div class="cell">red, #000, rgb()</div>
+<div class="cell">background-color:#133;</div>
+<div class="cell">Fills element with color</div>
+<div class="cell">Sets only background color</div>
+
+
+<div class="cell">background-image</div>
+<div class="cell">url(), linear-gradient()</div>
+<div class="cell">background-image:url(bg.jpg);<br>background-image:linear-gradient(red,blue);</div>
+<div class="cell">Displays image or gradient</div>
+<div class="cell">Adds image/gradient as background</div>
+
+
+<div class="cell">background-repeat</div>
+<div class="cell">repeat, no-repeat, repeat-x, repeat-y</div>
+<div class="cell">background-repeat:no-repeat;</div>
+<div class="cell">Controls image repetition</div>
+<div class="cell">Prevents or allows repeating background image</div>
+
+
+<div class="cell">background-size</div>
+<div class="cell">cover, contain, px, %</div>
+<div class="cell">background-size:cover;</div>
+<div class="cell">Image fits entire container</div>
+<div class="cell">Controls size of background image</div>
+
+
+<div class="cell">background-position</div>
+<div class="cell">center, top, left, px, %</div>
+<div class="cell">background-position:center;</div>
+<div class="cell">Moves image inside container</div>
+<div class="cell">Sets starting position of background image</div>
+
+
+<div class="cell">background-attachment</div>
+<div class="cell">scroll, fixed, local</div>
+<div class="cell">background-attachment:fixed;</div>
+<div class="cell">Creates parallax effect</div>
+<div class="cell">Defines if background scrolls or stays fixed</div>
+
+
+<div class="cell">background-clip</div>
+<div class="cell">border-box, padding-box, content-box</div>
+<div class="cell">background-clip:padding-box;</div>
+<div class="cell">Controls where background is visible</div>
+<div class="cell">Limits background area inside box</div>
+
+
+<div class="cell">background-origin</div>
+<div class="cell">border-box, padding-box, content-box</div>
+<div class="cell">background-origin:content-box;</div>
+<div class="cell">Changes starting point of image</div>
+<div class="cell">Defines positioning area</div>
+
+
+<div class="cell">background-blend-mode</div>
+<div class="cell">multiply, overlay, screen</div>
+<div class="cell">background-blend-mode:overlay;</div>
+<div class="cell">Mixes multiple backgrounds</div>
+<div class="cell">Creates color blending effects</div>
+</div>
+</div>
+
+<div id="p6" class="page">
+<div class="table">
+
+<div class="cell">color</div>
+<div class="cell">red, #fff, rgb()</div>
+<div class="cell">color:#00f0ff;</div>
+<div class="cell">Changes text color</div>
+<div class="cell">Sets the color of text</div>
+
+
+<div class="cell">font-size</div>
+<div class="cell">px, em, rem, %</div>
+<div class="cell">font-size:16px;</div>
+<div class="cell">Controls text size</div>
+<div class="cell">Defines how large the text appears</div>
+
+
+<div class="cell">font-family</div>
+<div class="cell">Arial, sans-serif, serif</div>
+<div class="cell">font-family:Arial, sans-serif;</div>
+<div class="cell">Changes font style</div>
+<div class="cell">Sets the typeface of text</div>
+
+
+<div class="cell">font-weight</div>
+<div class="cell">normal, bold, 100–900</div>
+<div class="cell">font-weight:bold;</div>
+<div class="cell">Controls thickness</div>
+<div class="cell">Sets how bold the text is</div>
+
+
+<div class="cell">font-style</div>
+<div class="cell">normal, italic, oblique</div>
+<div class="cell">font-style:italic;</div>
+<div class="cell">Makes text italic</div>
+<div class="cell">Applies italic or slanted style</div>
+
+
+<div class="cell">text-align</div>
+<div class="cell">left, center, right, justify</div>
+<div class="cell">text-align:center;</div>
+<div class="cell">Aligns text horizontally</div>
+<div class="cell">Controls text alignment inside container</div>
+
+
+<div class="cell">text-decoration</div>
+<div class="cell">none, underline, line-through</div>
+<div class="cell">text-decoration:underline;</div>
+<div class="cell">Adds underline/strike</div>
+<div class="cell">Decorates text with lines</div>
+
+
+<div class="cell">text-transform</div>
+<div class="cell">uppercase, lowercase, capitalize</div>
+<div class="cell">text-transform:uppercase;</div>
+<div class="cell">Changes text case</div>
+<div class="cell">Transforms letter casing</div>
+
+
+<div class="cell">letter-spacing</div>
+<div class="cell">px, em</div>
+<div class="cell">letter-spacing:2px;</div>
+<div class="cell">Adds space between letters</div>
+<div class="cell">Controls spacing between characters</div>
+
+
+<div class="cell">word-spacing</div>
+<div class="cell">px, em</div>
+<div class="cell">word-spacing:5px;</div>
+<div class="cell">Adds space between words</div>
+<div class="cell">Controls spacing between words</div>
+
+
+<div class="cell">line-height</div>
+<div class="cell">px, number, %</div>
+<div class="cell">line-height:1.5;</div>
+<div class="cell">Controls line spacing</div>
+<div class="cell">Sets space between lines of text</div>
+
+
+<div class="cell">white-space</div>
+<div class="cell">normal, nowrap, pre</div>
+<div class="cell">white-space:nowrap;</div>
+<div class="cell">Prevents line break</div>
+<div class="cell">Controls text wrapping behavior</div>
+
+
+<div class="cell">text-overflow</div>
+<div class="cell">ellipsis, clip</div>
+<div class="cell">text-overflow:ellipsis;</div>
+<div class="cell">Shows "..." when overflow</div>
+<div class="cell">Handles hidden overflowing text</div>
+
+
+<div class="cell">overflow-wrap</div>
+<div class="cell">break-word, normal</div>
+<div class="cell">overflow-wrap:break-word;</div>
+<div class="cell">Breaks long words</div>
+<div class="cell">Prevents text overflow issues</div>
+
+
+<div class="cell">text-shadow</div>
+<div class="cell">x y blur color</div>
+<div class="cell">text-shadow:2px 2px 5px black;</div>
+<div class="cell">Adds shadow to text</div>
+<div class="cell">Creates depth effect</div>
+
+</div>
+</div>
+<div id="p7" class="page">
+<div class="table">
+
+<div class="cell">border</div>
+<div class="cell">width style color</div>
+<div class="cell">border:2px solid #00f0ff;</div>
+<div class="cell">Adds visible border</div>
+<div class="cell">Shortcut to set border width, style, and color</div>
+
+
+<div class="cell">border-width</div>
+<div class="cell">px</div>
+<div class="cell">border-width:3px;</div>
+<div class="cell">Controls thickness</div>
+<div class="cell">Sets how thick the border is</div>
+
+
+<div class="cell">border-style</div>
+<div class="cell">solid, dashed, dotted, double</div>
+<div class="cell">border-style:dashed;</div>
+<div class="cell">Changes border pattern</div>
+<div class="cell">Defines border appearance style</div>
+
+
+<div class="cell">border-color</div>
+<div class="cell">color, hex, rgb</div>
+<div class="cell">border-color:red;</div>
+<div class="cell">Changes border color</div>
+<div class="cell">Sets color of the border</div>
+
+
+<div class="cell">border-radius</div>
+<div class="cell">px, %</div>
+<div class="cell">border-radius:10px;<br>border-radius:50%;</div>
+<div class="cell">Rounds corners / makes circle</div>
+<div class="cell">Controls corner curvature</div>
+
+
+<div class="cell">border-top</div>
+<div class="cell">width style color</div>
+<div class="cell">border-top:2px solid red;</div>
+<div class="cell">Top border only</div>
+<div class="cell">Applies border to top side</div>
+
+
+<div class="cell">border-bottom</div>
+<div class="cell">width style color</div>
+<div class="cell">border-bottom:2px solid blue;</div>
+<div class="cell">Bottom border only</div>
+<div class="cell">Applies border to bottom side</div>
+
+
+<div class="cell">border-left</div>
+<div class="cell">width style color</div>
+<div class="cell">border-left:2px solid green;</div>
+<div class="cell">Left border only</div>
+<div class="cell">Applies border to left side</div>
+
+
+<div class="cell">border-right</div>
+<div class="cell">width style color</div>
+<div class="cell">border-right:2px solid yellow;</div>
+<div class="cell">Right border only</div>
+<div class="cell">Applies border to right side</div>
+
+
+<div class="cell">outline</div>
+<div class="cell">width style color</div>
+<div class="cell">outline:2px solid red;</div>
+<div class="cell">Outer border (no space taken)</div>
+<div class="cell">Similar to border but outside element</div>
+
+
+<div class="cell">outline-offset</div>
+<div class="cell">px</div>
+<div class="cell">outline-offset:5px;</div>
+<div class="cell">Moves outline outward</div>
+<div class="cell">Adds space between element and outline</div>
+
+
+<div class="cell">box-shadow</div>
+<div class="cell">x y blur color</div>
+<div class="cell">box-shadow:2px 2px 10px black;</div>
+<div class="cell">Adds shadow effect</div>
+<div class="cell">Creates depth and elevation</div>
+
+
+<div class="cell">border-collapse</div>
+<div class="cell">collapse, separate</div>
+<div class="cell">border-collapse:collapse;</div>
+<div class="cell">Merges table borders</div>
+<div class="cell">Used in tables to remove gaps</div>
+
+
+<div class="cell">clip-path</div>
+<div class="cell">circle(), polygon()</div>
+<div class="cell">clip-path:circle(50%);</div>
+<div class="cell">Creates custom shapes</div>
+<div class="cell">Cuts element into shapes</div>
+
+
+<div class="cell">overflow</div>
+<div class="cell">hidden, visible</div>
+<div class="cell">overflow:hidden;</div>
+<div class="cell">Clips content</div>
+<div class="cell">Used with border-radius for clean shapes</div>
+
+</div>
+</div>
+
+<div id="p8" class="page">
+<div class="table">
+
+<div class="cell">box-shadow</div>
+<div class="cell">x y blur spread color</div>
+<div class="cell">box-shadow:2px 2px 10px rgba(0,0,0,0.5);</div>
+<div class="cell">Adds shadow around box</div>
+<div class="cell">Creates depth and elevation effect</div>
+
+
+<div class="cell">text-shadow</div>
+<div class="cell">x y blur color</div>
+<div class="cell">text-shadow:2px 2px 5px black;</div>
+<div class="cell">Adds shadow to text</div>
+<div class="cell">Improves readability and style</div>
+
+
+<div class="cell">opacity</div>
+<div class="cell">0 to 1</div>
+<div class="cell">opacity:0.5;</div>
+<div class="cell">Makes element transparent</div>
+<div class="cell">Controls visibility level of element</div>
+
+
+<div class="cell">filter</div>
+<div class="cell">blur(), brightness(), contrast()</div>
+<div class="cell">filter:blur(5px);</div>
+<div class="cell">Applies visual effects</div>
+<div class="cell">Adds blur, brightness, contrast effects</div>
+
+
+<div class="cell">backdrop-filter</div>
+<div class="cell">blur(), brightness()</div>
+<div class="cell">backdrop-filter:blur(10px);</div>
+<div class="cell">Blur background behind element</div>
+<div class="cell">Creates glassmorphism effect</div>
+
+
+<div class="cell">mix-blend-mode</div>
+<div class="cell">multiply, overlay, screen</div>
+<div class="cell">mix-blend-mode:overlay;</div>
+<div class="cell">Blends element with background</div>
+<div class="cell">Creates color mixing effects</div>
+
+
+<div class="cell">background-blend-mode</div>
+<div class="cell">multiply, overlay</div>
+<div class="cell">background-blend-mode:multiply;</div>
+<div class="cell">Blends multiple backgrounds</div>
+<div class="cell">Used with gradient + image</div>
+
+
+<div class="cell">visibility</div>
+<div class="cell">visible, hidden</div>
+<div class="cell">visibility:hidden;</div>
+<div class="cell">Hides element (keeps space)</div>
+<div class="cell">Element invisible but layout remains</div>
+
+
+<div class="cell">display</div>
+<div class="cell">none</div>
+<div class="cell">display:none;</div>
+<div class="cell">Removes element completely</div>
+<div class="cell">No space taken in layout</div>
+
+
+<div class="cell">cursor</div>
+<div class="cell">pointer, default, not-allowed</div>
+<div class="cell">cursor:pointer;</div>
+<div class="cell">Changes mouse cursor</div>
+<div class="cell">Improves user interaction</div>
+
+
+<div class="cell">transition</div>
+<div class="cell">time, ease</div>
+<div class="cell">transition:0.3s;</div>
+<div class="cell">Smooth animation</div>
+<div class="cell">Animates property changes</div>
+
+
+<div class="cell">transform</div>
+<div class="cell">scale(), rotate()</div>
+<div class="cell">transform:scale(1.1);</div>
+<div class="cell">Zoom/rotate effect</div>
+<div class="cell">Applies 2D/3D transformations</div>
+
+
+<div class="cell">hover effect</div>
+<div class="cell">:hover</div>
+<div class="cell">.box:hover{transform:scale(1.1);}</div>
+<div class="cell">Interactive effect</div>
+<div class="cell">Applies style on mouse hover</div>
+
+</div>
+</div>
+
+<div id="p9" class="page">
+<div class="table">
+
+<div class="cell">transform</div>
+<div class="cell">scale(), rotate(), translate()</div>
+<div class="cell">transform:scale(1.1);</div>
+<div class="cell">Changes size/position/rotation</div>
+<div class="cell">Applies 2D/3D transformations to element</div>
+
+
+<div class="cell">transform-origin</div>
+<div class="cell">center, top, left, px</div>
+<div class="cell">transform-origin:center;</div>
+<div class="cell">Changes pivot point</div>
+<div class="cell">Defines where transform starts</div>
+
+
+<div class="cell">scale</div>
+<div class="cell">number (1, 1.5)</div>
+<div class="cell">transform:scale(1.2);</div>
+<div class="cell">Zoom in/out</div>
+<div class="cell">Increases or decreases size</div>
+
+
+<div class="cell">rotate</div>
+<div class="cell">deg</div>
+<div class="cell">transform:rotate(45deg);</div>
+<div class="cell">Rotates element</div>
+<div class="cell">Turns element clockwise/anticlockwise</div>
+
+
+<div class="cell">translate</div>
+<div class="cell">px, %</div>
+<div class="cell">transform:translateX(50px);</div>
+<div class="cell">Moves element</div>
+<div class="cell">Shifts position without affecting layout</div>
+
+
+<div class="cell">skew</div>
+<div class="cell">deg</div>
+<div class="cell">transform:skew(10deg);</div>
+<div class="cell">Tilts element</div>
+<div class="cell">Distorts element shape</div>
+
+
+<div class="cell">transition</div>
+<div class="cell">time, ease, linear</div>
+<div class="cell">transition:0.3s ease;</div>
+<div class="cell">Smooth animation</div>
+<div class="cell">Animates property changes gradually</div>
+
+
+<div class="cell">transition-property</div>
+<div class="cell">all, transform, opacity</div>
+<div class="cell">transition-property:transform;</div>
+<div class="cell">Targets specific property</div>
+<div class="cell">Defines which property animates</div>
+
+
+<div class="cell">transition-duration</div>
+<div class="cell">s, ms</div>
+<div class="cell">transition-duration:0.5s;</div>
+<div class="cell">Controls speed</div>
+<div class="cell">Sets animation duration</div>
+
+
+<div class="cell">transition-timing-function</div>
+<div class="cell">ease, linear, ease-in, ease-out</div>
+<div class="cell">transition-timing-function:ease-in;</div>
+<div class="cell">Controls motion style</div>
+<div class="cell">Defines acceleration curve</div>
+
+
+<div class="cell">transition-delay</div>
+<div class="cell">s</div>
+<div class="cell">transition-delay:0.2s;</div>
+<div class="cell">Delays animation start</div>
+<div class="cell">Waits before animation begins</div>
+
+
+<div class="cell">animation</div>
+<div class="cell">name duration ease</div>
+<div class="cell">animation:slide 1s ease;</div>
+<div class="cell">Runs keyframe animation</div>
+<div class="cell">Shortcut for animation properties</div>
+
+
+<div class="cell">@keyframes</div>
+<div class="cell">from, to, %</div>
+<div class="cell">@keyframes slide{from{opacity:0;}to{opacity:1;}}</div>
+<div class="cell">Defines animation steps</div>
+<div class="cell">Controls animation stages</div>
+
+
+<div class="cell">animation-duration</div>
+<div class="cell">s, ms</div>
+<div class="cell">animation-duration:1s;</div>
+<div class="cell">Controls speed</div>
+<div class="cell">Sets animation length</div>
+
+
+<div class="cell">animation-iteration-count</div>
+<div class="cell">1, infinite</div>
+<div class="cell">animation-iteration-count:infinite;</div>
+<div class="cell">Repeats animation</div>
+<div class="cell">Defines how many times it runs</div>
+
+
+<div class="cell">animation-direction</div>
+<div class="cell">normal, reverse, alternate</div>
+<div class="cell">animation-direction:alternate;</div>
+<div class="cell">Changes animation direction</div>
+<div class="cell">Controls forward/reverse motion</div>
+
+
+<div class="cell">animation-fill-mode</div>
+<div class="cell">forwards, backwards</div>
+<div class="cell">animation-fill-mode:forwards;</div>
+<div class="cell">Keeps final state</div>
+<div class="cell">Retains styles after animation</div>
+
+
+<div class="cell">animation-delay</div>
+<div class="cell">s</div>
+<div class="cell">animation-delay:0.5s;</div>
+<div class="cell">Starts late</div>
+<div class="cell">Delays animation start</div>
+
+</div>
+</div>
+
+<div id="p10" class="page">
+<div class="table">
+
+<div class="cell">visibility</div>
+<div class="cell">visible, hidden, collapse</div>
+<div class="cell">visibility:hidden;</div>
+<div class="cell">Hides element (space remains)</div>
+<div class="cell">Element becomes invisible but still occupies layout space</div>
+
+
+<div class="cell">display</div>
+<div class="cell">none, block, inline, flex</div>
+<div class="cell">display:none;</div>
+<div class="cell">Removes element completely</div>
+<div class="cell">Element is removed from layout (no space taken)</div>
+
+
+<div class="cell">opacity</div>
+<div class="cell">0 to 1</div>
+<div class="cell">opacity:0;</div>
+<div class="cell">Makes element transparent</div>
+<div class="cell">Element is invisible but still clickable and takes space</div>
+
+
+<div class="cell">overflow</div>
+<div class="cell">hidden, scroll, auto, visible</div>
+<div class="cell">overflow:hidden;</div>
+<div class="cell">Clips extra content</div>
+<div class="cell">Controls what happens when content exceeds size</div>
+
+
+<div class="cell">z-index</div>
+<div class="cell">auto, 1, 1000, -1</div>
+<div class="cell">z-index:-1;</div>
+<div class="cell">Moves element behind</div>
+<div class="cell">Controls stacking order (layer visibility)</div>
+
+
+<div class="cell">position</div>
+<div class="cell">static, relative, absolute, fixed</div>
+<div class="cell">position:absolute; left:-9999px;</div>
+<div class="cell">Moves element off-screen</div>
+<div class="cell">Used to visually hide elements</div>
+
+
+<div class="cell">clip-path</div>
+<div class="cell">circle(0), inset()</div>
+<div class="cell">clip-path:circle(0);</div>
+<div class="cell">Hides visually</div>
+<div class="cell">Cuts element completely (invisible)</div>
+
+
+<div class="cell">pointer-events</div>
+<div class="cell">none, auto</div>
+<div class="cell">pointer-events:none;</div>
+<div class="cell">Disables click</div>
+<div class="cell">Prevents user interaction</div>
+
+
+<div class="cell">white-space</div>
+<div class="cell">nowrap, normal</div>
+<div class="cell">white-space:nowrap;</div>
+<div class="cell">Prevents wrapping</div>
+<div class="cell">Controls text visibility in limited space</div>
+
+
+<div class="cell">text-overflow</div>
+<div class="cell">ellipsis, clip</div>
+<div class="cell">text-overflow:ellipsis;</div>
+<div class="cell">Shows "..."</div>
+<div class="cell">Indicates hidden overflowing text</div>
+
+</div>
+</div>
+
+<div id="p11" class="page">
+<div class="table">
+
+<div class="cell">cursor</div>
+<div class="cell">pointer, default, not-allowed</div>
+<div class="cell">cursor:pointer;</div>
+<div class="cell">Changes mouse icon</div>
+<div class="cell">Indicates clickable or disabled elements</div>
+
+
+<div class="cell">pointer-events</div>
+<div class="cell">auto, none</div>
+<div class="cell">pointer-events:none;</div>
+<div class="cell">Disables interaction</div>
+<div class="cell">Prevents clicks, hover, and events</div>
+
+
+<div class="cell">:hover</div>
+<div class="cell">pseudo-class</div>
+<div class="cell">.btn:hover{background:red;}</div>
+<div class="cell">Changes on mouse hover</div>
+<div class="cell">Applies style when user hovers</div>
+
+
+<div class="cell">:active</div>
+<div class="cell">pseudo-class</div>
+<div class="cell">.btn:active{transform:scale(0.95);}</div>
+<div class="cell">Effect on click</div>
+<div class="cell">Applies style when element is clicked</div>
+
+
+<div class="cell">:focus</div>
+<div class="cell">pseudo-class</div>
+<div class="cell">input:focus{border:2px solid blue;}</div>
+<div class="cell">Highlights input</div>
+<div class="cell">Applies when element is selected (focused)</div>
+
+
+<div class="cell">:focus-visible</div>
+<div class="cell">pseudo-class</div>
+<div class="cell">button:focus-visible{outline:2px solid red;}</div>
+<div class="cell">Shows focus only for keyboard</div>
+<div class="cell">Improves accessibility UX</div>
+
+
+<div class="cell">:disabled</div>
+<div class="cell">pseudo-class</div>
+<div class="cell">button:disabled{opacity:0.5;}</div>
+<div class="cell">Grays out element</div>
+<div class="cell">Styles disabled inputs/buttons</div>
+
+
+<div class="cell">:checked</div>
+<div class="cell">pseudo-class</div>
+<div class="cell">input:checked{accent-color:green;}</div>
+<div class="cell">Changes checkbox state</div>
+<div class="cell">Applies when checkbox/radio is selected</div>
+
+
+<div class="cell">user-select</div>
+<div class="cell">none, text, all</div>
+<div class="cell">user-select:none;</div>
+<div class="cell">Prevents text selection</div>
+<div class="cell">Controls whether text can be selected</div>
+
+
+<div class="cell">scroll-behavior</div>
+<div class="cell">auto, smooth</div>
+<div class="cell">scroll-behavior:smooth;</div>
+<div class="cell">Smooth scrolling</div>
+<div class="cell">Adds animation to scroll navigation</div>
+
+
+<div class="cell">touch-action</div>
+<div class="cell">auto, none, pan-x</div>
+<div class="cell">touch-action:none;</div>
+<div class="cell">Controls touch gestures</div>
+<div class="cell">Defines mobile touch interactions</div>
+
+
+<div class="cell">accent-color</div>
+<div class="cell">color</div>
+<div class="cell">accent-color:#00f0ff;</div>
+<div class="cell">Styles form controls</div>
+<div class="cell">Changes checkbox, radio, range color</div>
+
+
+<div class="cell">caret-color</div>
+<div class="cell">color</div>
+<div class="cell">caret-color:red;</div>
+<div class="cell">Changes cursor color</div>
+<div class="cell">Sets text input cursor color</div>
+
+</div>
+</div>
+
+<div id="p12" class="page">
+<div class="table">
+
+<div class="cell">::before</div>
+<div class="cell">content, position</div>
+<div class="cell">.box::before{content:"";position:absolute;}</div>
+<div class="cell">Adds element before content</div>
+<div class="cell">Creates virtual element before actual content</div>
+
+
+<div class="cell">::after</div>
+<div class="cell">content, position</div>
+<div class="cell">.box::after{content:"";display:block;}</div>
+<div class="cell">Adds element after content</div>
+<div class="cell">Creates virtual element after actual content</div>
+
+
+<div class="cell">content</div>
+<div class="cell">"", text, url()</div>
+<div class="cell">content:"Hello";</div>
+<div class="cell">Displays generated content</div>
+<div class="cell">Defines what pseudo element shows</div>
+
+
+<div class="cell">::first-letter</div>
+<div class="cell">font-size, color</div>
+<div class="cell">p::first-letter{font-size:30px;}</div>
+<div class="cell">Styles first letter</div>
+<div class="cell">Applies style to first character</div>
+
+
+<div class="cell">::first-line</div>
+<div class="cell">color, font-weight</div>
+<div class="cell">p::first-line{color:red;}</div>
+<div class="cell">Styles first line</div>
+<div class="cell">Applies style to first line of text</div>
+
+
+<div class="cell">::selection</div>
+<div class="cell">color, background</div>
+<div class="cell">::selection{background:#00f0ff;color:#000;}</div>
+<div class="cell">Styles selected text</div>
+<div class="cell">Changes highlight color when user selects text</div>
+
+
+<div class="cell">::placeholder</div>
+<div class="cell">color, font-style</div>
+<div class="cell">input::placeholder{color:gray;}</div>
+<div class="cell">Styles placeholder text</div>
+<div class="cell">Changes appearance of input placeholder</div>
+
+
+<div class="cell">::marker</div>
+<div class="cell">color, font-size</div>
+<div class="cell">li::marker{color:red;}</div>
+<div class="cell">Styles list bullets</div>
+<div class="cell">Controls appearance of list markers</div>
+
+
+<div class="cell">::file-selector-button</div>
+<div class="cell">background, color</div>
+<div class="cell">input::file-selector-button{background:#00f0ff;}</div>
+<div class="cell">Styles file upload button</div>
+<div class="cell">Customizes input type="file" button</div>
+
+
+<div class="cell">::backdrop</div>
+<div class="cell">background</div>
+<div class="cell">dialog::backdrop{background:rgba(0,0,0,0.5);}</div>
+<div class="cell">Styles overlay background</div>
+<div class="cell">Used with dialog for modal background</div>
+
+</div>
+</div>
+
+<div id="p13" class="page">
+<div class="table">
+
+<div class="cell">scroll-behavior</div>
+<div class="cell">auto, smooth</div>
+<div class="cell">scroll-behavior:smooth;</div>
+<div class="cell">Smooth scrolling</div>
+<div class="cell">Adds animation when navigating/scrolling</div>
+
+
+<div class="cell">overflow</div>
+<div class="cell">hidden, scroll, auto</div>
+<div class="cell">overflow-x:auto;</div>
+<div class="cell">Adds scroll</div>
+<div class="cell">Controls scroll visibility and behavior</div>
+
+
+<div class="cell">overflow-x</div>
+<div class="cell">hidden, auto, scroll</div>
+<div class="cell">overflow-x:auto;</div>
+<div class="cell">Horizontal scrolling</div>
+<div class="cell">Controls horizontal scroll</div>
+
+
+<div class="cell">overflow-y</div>
+<div class="cell">hidden, auto, scroll</div>
+<div class="cell">overflow-y:scroll;</div>
+<div class="cell">Vertical scrolling</div>
+<div class="cell">Controls vertical scroll</div>
+
+
+<div class="cell">scroll-snap-type</div>
+<div class="cell">x, y, both, mandatory, proximity</div>
+<div class="cell">scroll-snap-type:x mandatory;</div>
+<div class="cell">Snap scrolling</div>
+<div class="cell">Forces scroll to snap to elements</div>
+
+
+<div class="cell">scroll-snap-align</div>
+<div class="cell">start, center, end</div>
+<div class="cell">scroll-snap-align:start;</div>
+<div class="cell">Aligns snap position</div>
+<div class="cell">Defines where element snaps</div>
+
+
+<div class="cell">scroll-snap-stop</div>
+<div class="cell">normal, always</div>
+<div class="cell">scroll-snap-stop:always;</div>
+<div class="cell">Stops at each item</div>
+<div class="cell">Prevents skipping during fast scroll</div>
+
+
+<div class="cell">scroll-padding</div>
+<div class="cell">px</div>
+<div class="cell">scroll-padding:100px;</div>
+<div class="cell">Adds offset</div>
+<div class="cell">Adjusts snap position spacing</div>
+
+
+<div class="cell">scroll-margin</div>
+<div class="cell">px</div>
+<div class="cell">scroll-margin:50px;</div>
+<div class="cell">Adds spacing to item</div>
+<div class="cell">Offsets element snap position</div>
+
+
+<div class="cell">overscroll-behavior</div>
+<div class="cell">auto, contain, none</div>
+<div class="cell">overscroll-behavior:none;</div>
+<div class="cell">Stops scroll chaining</div>
+<div class="cell">Prevents bounce/parent scroll</div>
+
+
+<div class="cell">scrollbar-width</div>
+<div class="cell">auto, thin, none</div>
+<div class="cell">scrollbar-width:thin;</div>
+<div class="cell">Changes scrollbar size</div>
+<div class="cell">Controls scrollbar thickness (Firefox)</div>
+
+
+<div class="cell">::-webkit-scrollbar</div>
+<div class="cell">width, height</div>
+<div class="cell">::-webkit-scrollbar{width:8px;}</div>
+<div class="cell">Custom scrollbar</div>
+<div class="cell">Styles scrollbar (Chrome/Edge)</div>
+
+
+<div class="cell">::-webkit-scrollbar-thumb</div>
+<div class="cell">background, border-radius</div>
+<div class="cell">::-webkit-scrollbar-thumb{background:#00f0ff;}</div>
+<div class="cell">Styles scroll handle</div>
+<div class="cell">Customizes draggable scrollbar part</div>
+
+
+<div class="cell">::-webkit-scrollbar-track</div>
+<div class="cell">background</div>
+<div class="cell">::-webkit-scrollbar-track{background:#111;}</div>
+<div class="cell">Styles track</div>
+<div class="cell">Customizes scrollbar background</div>
+
+</div>
+</div>
+
+<div id="p14" class="page">
+<div class="table">
+
+<div class="cell">@media</div>
+<div class="cell">screen, print</div>
+<div class="cell">@media screen{ }</div>
+<div class="cell">Applies styles conditionally</div>
+<div class="cell">Used to apply CSS based on device/screen</div>
+
+
+<div class="cell">max-width</div>
+<div class="cell">px</div>
+<div class="cell">@media(max-width:768px){ }</div>
+<div class="cell">Mobile styles</div>
+<div class="cell">Applies styles when screen is smaller than value</div>
+
+
+<div class="cell">min-width</div>
+<div class="cell">px</div>
+<div class="cell">@media(min-width:1024px){ }</div>
+<div class="cell">Desktop styles</div>
+<div class="cell">Applies styles when screen is larger than value</div>
+
+
+<div class="cell">width</div>
+<div class="cell">px</div>
+<div class="cell">@media(width:768px){ }</div>
+<div class="cell">Exact screen match</div>
+<div class="cell">Applies only for specific width</div>
+
+
+<div class="cell">orientation</div>
+<div class="cell">portrait, landscape</div>
+<div class="cell">@media(orientation:landscape){ }</div>
+<div class="cell">Detects device rotation</div>
+<div class="cell">Applies styles based on screen orientation</div>
+
+
+<div class="cell">aspect-ratio</div>
+<div class="cell">width/height</div>
+<div class="cell">@media(aspect-ratio:16/9){ }</div>
+<div class="cell">Matches screen ratio</div>
+<div class="cell">Used for responsive video/layouts</div>
+
+
+<div class="cell">hover</div>
+<div class="cell">hover, none</div>
+<div class="cell">@media(hover:none){ }</div>
+<div class="cell">Detects touch devices</div>
+<div class="cell">Checks if device supports hover</div>
+
+
+<div class="cell">pointer</div>
+<div class="cell">coarse, fine</div>
+<div class="cell">@media(pointer:coarse){ }</div>
+<div class="cell">Detects finger/mouse</div>
+<div class="cell">Used for touch vs mouse optimization</div>
+
+
+<div class="cell">prefers-color-scheme</div>
+<div class="cell">light, dark</div>
+<div class="cell">@media(prefers-color-scheme:dark){ }</div>
+<div class="cell">Auto dark mode</div>
+<div class="cell">Applies styles based on system theme</div>
+
+
+<div class="cell">prefers-reduced-motion</div>
+<div class="cell">reduce, no-preference</div>
+<div class="cell">@media(prefers-reduced-motion:reduce){ }</div>
+<div class="cell">Disables animation</div>
+<div class="cell">Improves accessibility</div>
+
+
+<div class="cell">resolution</div>
+<div class="cell">dpi</div>
+<div class="cell">@media(min-resolution:300dpi){ }</div>
+<div class="cell">High-quality screens</div>
+<div class="cell">Targets high-resolution displays</div>
+
+</div>
+</div>
+
+</div>
+
+</section>
+
+<nav class="main-nav">
+<a href="#page1">Home</a>
+<a href="#page2">HTML</a>
+<a href="#page3">CSS</a>
+<a href="#page4">Properties</a>
+</nav>
+</div>
+
+</body>
+</html>
